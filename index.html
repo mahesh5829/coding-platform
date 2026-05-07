@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Code Platform</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 30px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 32px;
+            color: #38bdf8;
+        }
+
+        .editor {
+            background: #0b1220;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        textarea {
+            width: 100%;
+            height: 320px;
+            background: #111827;
+            color: #00ffcc;
+            border: none;
+            outline: none;
+            padding: 15px;
+            font-size: 14px;
+            border-radius: 10px;
+            resize: none;
+        }
+
+        .btn {
+            margin-top: 15px;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 25px;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .run {
+            background: linear-gradient(90deg, #06b6d4, #3b82f6);
+        }
+
+        .hint {
+            background: linear-gradient(90deg, #f59e0b, #ef4444);
+            margin-left: 10px;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        .output-box {
+            margin-top: 20px;
+            background: #0b1220;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: left;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        pre {
+            color: #a7f3d0;
+            white-space: pre-wrap;
+        }
+
+        .tag {
+            font-size: 12px;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2> Code Platform</h2>
+    <div class="tag">Spring Boot + Java Compiler + AI Hint System</div>
+
+    <div class="editor">
+
+        <textarea id="code">
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Hello World");
+    }
+}
+        </textarea>
+
+        <br>
+
+        <button class="btn run" onclick="runCode()"> Run Code</button>
+        <button class="btn hint" onclick="getHint()"> Get Hint</button>
+
+    </div>
+
+    <div class="output-box">
+        <h3> Output</h3>
+        <pre id="output">Run code or get hint...</pre>
+    </div>
+
+</div>
+
+<script>
+
+function runCode() {
+    let code = document.getElementById("code").value;
+
+    fetch("/api/run", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code: code })
+    })
+    .then(res => res.text())
+    .then(data => {
+        document.getElementById("output").innerText = data;
+    });
+}
+
+function getHint() {
+    let code = document.getElementById("code").value;
+
+    fetch("/api/hint", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code: code })
+    })
+    .then(res => res.text())
+    .then(data => {
+        document.getElementById("output").innerText = " AI HINT:\n\n" + data;
+    });
+}
+
+</script>
+
+</body>
+</html>
